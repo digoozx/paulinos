@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Espaço Paulinos – Hamburgueria de Bairro</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+
+</head>
+<body>
+<div class="xadrez" aria-hidden="true" style="position:fixed;inset:0;z-index:0;pointer-events:none"></div>
+
+<!-- TOPO -->
+<header class="topo" role="banner">
+  <div class="topo-inner">
+    <a href="#" class="logo" aria-label="Espaço Paulinos - Início">
+      <span class="logo-icone" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path d="M24 4C13 4 4 13 4 24s9 20 20 20 20-9 20-20S35 4 24 4zm0 36c-8.8 0-16-7.2-16-16S15.2 8 24 8s16 7.2 16 16-7.2 16-16 16z"/><path fill="#fff" d="M24 14c-3.3 0-6 2.7-6 6s2.7 6 6 6 6-2.7 6-6-2.7-6-6-6zm0 10c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4z"/></svg>
+      </span>
+      <span class="logo-texto">Espaço Paulinos</span>
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-titulo">
+  <div class="hero-conteudo">
+    <span class="hero-tag">Desde 2024 — Feito na Brasa</span>
+    <h1 id="hero-titulo">O hambúrguer que a vó faria<br>se a vó fosse mestre-cuca</h1>
+    <p>Pão fresquinho, carne na brasa, molho da casa e aquele cheiro que chama a vizinhança toda.</p>
+    <button class="btn-hero" id="btn-ver-menu" aria-label="Ver cardápio e pedir">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M19 12H5"/></svg>
+      Ver cardápio e pedir
+    </button>
+  </div>
+</section>
+
+<!-- MENU / HAMBÚRGUERES -->
+<section class="secao" id="menu" aria-labelledby="menu-titulo">
+  <div class="container">
+    <h2 class="secao-titulo" id="menu-titulo">Nossos Burgers</h2>
+    <p class="secao-sub">Todos vão no pão artesanal do dia, carne 150g na brasa, alface, tomate e molho Paulino. Acompanha batata rústica se quiser — é só falar.</p>
+    <div class="menu-grid" id="menu-grid" role="list"></div>
+  </div>
+</section>
+
+<!-- ACOMPANHAMENTOS -->
+<section class="secao acompanhamentos" id="acompanhamentos" aria-labelledby="acomp-titulo">
+  <div class="container">
+    <h2 class="secao-titulo" id="acomp-titulo">Pra completar a mesa</h2>
+    <p class="secao-sub">O que não pode faltar do lado do burger. Chope gelado a gente avisa quando chegar.</p>
+    <div class="acomp-grid" id="acomp-grid"></div>
+  </div>
+</section>
+
+<!-- RODAPÉ -->
+<footer class="rodape" role="contentinfo">
+  <div class="rodape-grid">
+    <div class="rodape-col">
+      <h3>Espaço Paulinos</h3>
+      <p>Rua das Flores, 142 — Vila Madalena</p>
+      <p>São Paulo • SP • 05433-010</p>
+    </div>
+    <div class="rodape-col">
+      <h3>Horários</h3>
+      <p>Ter–Qui: 18h–23h</p>
+      <p>Sex–Sáb: 18h–00h</p>
+      <p>Dom: 12h–22h</p>
+      <p>Segunda: fechado (descanso do Paulino)</p>
+    </div>
+    <div class="rodape-col">
+      <h3>Peça pelo WhatsApp</h3>
+      <p><a href="https://wa.me/5511999998888" target="_blank" rel="noopener">(11) 99999-8888</a></p>
+      <p>Retira no balcão ou entrega no raio de 5 km</p>
+    </div>
+    <div class="rodape-col">
+      <h3>Siga a gente</h3>
+      <p><a href="#">@espacopaulinos</a></p>
+      <p>Foto do seu burger marcando a gente = batata grátis na próxima</p>
+    </div>
+  </div>
+  <div class="rodape-baixo">
+    <span>© 2024 Espaço Paulinos. Todos os direitos reservados.</span>
+    <span class="feito-com">Feito com carinho e muito queijo derretido 🧀</span>
+  </div>
+</footer>
+
+<!-- BOTÃO CARRINHO -->
+<button class="cart-toggle" id="cart-toggle" aria-label="Abrir carrinho (0 itens)" aria-expanded="false">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+  <span class="cart-badge" id="cart-badge">0</span>
+</button>
+
+<!-- OVERLAY -->
+<div class="cart-overlay" id="cart-overlay" aria-hidden="true"></div>
+
+<!-- DRAWER CARRINHO -->
+<aside class="cart-drawer" id="cart-drawer" aria-label="Carrinho de compras" role="dialog" aria-modal="true">
+  <header class="cart-cabecalho">
+    <h2>Seu pedido</h2>
+    <button class="btn-fechar" id="btn-fechar" aria-label="Fechar carrinho">&times;</button>
+  </header>
+  <div class="cart-itens" id="cart-itens" role="list" aria-live="polite"></div>
+  <footer class="cart-rodape">
+    <div class="cart-total">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-valor" id="cart-total">R$ 0,00</span>
+    </div>
+    <button class="btn-checkout" id="btn-checkout" disabled aria-label="Finalizar pedido no WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.466-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.454.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.247-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a5.006 5.006 0 0 1-3.148-1.13 72.59 72.59 0 0 1-2.197-.491 61.21 61.21 0 0 1-3.61-1.746 242.688 242.688 0 0 1-4.902-3.672c-.617-.656-.923-1.177-.923-1.479 0-.272.21-.543.5-.745.325-.222 2.27-1.787 3.86-3.086 1.584-1.297 2.948-2.285 3.39-2.604.445-.32.895-.502 1.289-.502.42 0 .82.181 1.116.501.31.307.558.87.558 1.342 0 .422-.176.858-.447 1.138-.306.306-.897.896-1.104 1.049-.207.148-1.248 1.049-1.757 1.532-.398.367-.652.592-.652 1.438 0 1.09 1.123 1.893 2.487 2.547.707.337 1.435.56 1.947.674.42.09.817.148 1.096.074.253-.07.52-.298.547-.52.027-.222-.125-.616-.373-.79zm11.435-9.007c0 2.842-2.117 5.145-4.726 5.145-1.028 0-2.018-.297-2.91-.793-.99-.532-1.825-1.365-2.47-2.167-.652-.803-.98-1.584-1.04-1.802-.06-.219-.13-.438-.13-.52 0-.297.198-.47.372-.62.198-.174.743-.62 1.213-1.13.447-.532.916-.823 1.262-.993.347-.174.718-.198 1.04-.074.323.124 1.361.859 2.104 2.263.765 1.433 1.09 2.357 1.18 2.576.09.22.12.44.12.52zm-3.42-2.684c-.652-.803-1.527-1.696-2.196-2.362-.708-.665-1.56-1.24-2.39-1.68-.883-.466-1.53-1.07-1.895-1.508-.372-.446-.743-.743-1.04-.992-.323-.272-.52-.52-.52-.79 0-.223.174-.57.372-.693.305-.198 1.478-.916 2.104-1.532.707-.71 1.434-1.338 2.03-1.708.52-.32 1.165-.592 1.87-.84.708-.306 1.59-.57 2.42-.644.743-.074 1.514.025 2.21.42.62.37 1.065.916 1.314 1.584.248.693.223 1.212.123 1.413-.149.273-.548.57-.897.819-.348.247-.77.57-1.164.819-.652.417-1.433.765-2.308 1.164-.882.398-1.855.792-2.91 1.04z"/></svg>
+      Enviar pro WhatsApp
+    </button>
+  </footer>
+</aside>
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite" aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+  <span id="toast-msg">Adicionado ao pedido!</span>
+</div>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>
